@@ -21,12 +21,55 @@ TakaLabは、写真を単に仕上げるだけでなく、写真の構造を観�
 
 マスクによる領域分析、写真のレーティング（0〜5、XでReject）、XMP評価の入出力、JPEG・16bit TIFF出力にも対応しています。
 
-## Windows での起動
-1. [ZIPをダウンロード](https://github.com/radedance/TakaLab-Public/archive/refs/heads/main.zip)して展開します。
-2. Python 3.12 をインストールします。
-3. `setup.bat` を実行して依存関係を導入します。
-4. `start.bat` を実行します。
-5. 「サンプル画像」または「開く」から始めます。
+## Windows でのインストール・起動
+
+### 事前準備
+
+- [Git for Windows](https://git-scm.com/download/win)
+- [Python 3.12](https://www.python.org/downloads/)（Python Launcher を含めてインストール）
+
+PowerShell またはコマンドプロンプトで確認します。
+
+```powershell
+git --version
+py -3.12 --version
+```
+
+### 初回インストール
+
+任意の作業フォルダで以下を実行します。
+
+```powershell
+git clone https://github.com/radedance/TakaLab-Public.git
+cd TakaLab-Public
+.\setup.bat
+```
+
+セットアップが正常終了したら起動します。
+
+```powershell
+.\start.bat
+```
+
+「サンプル画像」または「開く」から始めてください。
+
+### 次回以降の起動
+
+```powershell
+cd TakaLab-Public
+.\start.bat
+```
+
+### 最新版への更新
+
+TakaLabを終了し、クローン済みのフォルダで実行します。
+
+```powershell
+git pull --ff-only origin main
+.\setup.bat
+```
+
+正常終了後に `.\start.bat` で起動してください。ローカルでソースを編集している場合は、更新前に変更を確認してください。
 
 ## クイックスタート
 
