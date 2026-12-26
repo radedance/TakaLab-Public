@@ -4,12 +4,45 @@
 
 写真の光・色彩・空間・視覚認知を可視化する実験的な写真研究・現像ツールです。
 
+## はじめに
+
+TakaLabは、写真を単に仕上げるだけでなく、写真の構造を観察し、撮影や現像の意図を検討するためのツールです。
+
+### 主な機能
+
+| Workspace | 用途 |
+| --- | --- |
+| Analysis / Lighting | 明度・階調・光の構造を観察 |
+| Multi-scale / LOFE | 空間スケールごとの境界と Lost / Found Edges の候補を比較 |
+| Color / Composition | 色相・彩度・構図・局所コントラストを可視化 |
+| Space | AIによる相対深度・表面法線の推定 |
+| Relighting | 推定法線を使った仮想照明 |
+| Develop / Compare | RAW現像と現像前後の比較 |
+
+マスクによる領域分析、写真のレーティング（0〜5、XでReject）、XMP評価の入出力、JPEG・16bit TIFF出力にも対応しています。
+
 ## Windows での起動
 1. [ZIPをダウンロード](https://github.com/radedance/TakaLab-Public/archive/refs/heads/main.zip)して展開します。
 2. Python 3.12 をインストールします。
 3. `setup.bat` を実行して依存関係を導入します。
 4. `start.bat` を実行します。
 5. 「サンプル画像」または「開く」から始めます。
+
+## クイックスタート
+
+1. サンプル画像を開き、Analysisから各表示モードを試す。
+2. Lighting・Color・LOFEで、同じ写真の異なる構造を比較する。
+3. DevelopでExposure等を変更し、BeforeとOriginalを見比べる（Exposure 100 = +1 EV）。
+4. SpaceでGeometry解析を実行する。RelightingにはMoGe-2の推定法線を使用する。
+5. 必要に応じて設定をJSONで保存し、現像出力する。
+
+## 手引書
+
+配布版に対応した日本語の手引書（A5・表紙込み12ページ）を制作しています。印刷版はA4横・両面3枚の中綴じ仕様で、裏表紙のQRコードはこのリポジトリにリンクしています。
+
+このREADMEも簡易操作ガイドとして利用できます。冊子PDFは現時点でリポジトリ未収録です。
+
+## 注意事項
 
 AI空間解析はモデルの初回取得にインターネット接続が必要です。推定結果は実測形状・視線計測ではありません。試験版のため、元画像のバックアップを推奨します。
 
